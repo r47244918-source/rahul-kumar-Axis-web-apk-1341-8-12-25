@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../style/cardPage.css" />
+   
+    <title>HDFC Bank</title>
+    
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+     <!-- <div class="headerHDFC">
+        <p>HDFC Bank</p>
+      </div>
+      <div class="headerPagragraph">
+        <h2>Welcome to HDFC Bank</h2>
+        <p>Avail our Banking Products and Services with Ease using our App</p>
+      </div>-->
+      
+      
+       <!-- <div class="ScrolImage"> -->
+        <!-- scroll Button if Usable  -->
+        <!-- <div class="scroll-buttons"> -->
+        <!-- <button onclick="scrollImages('left')"> &lt; Scroll Left</button> -->
+        <!-- <button onclick="scrollImages('right')"> &gt; Scroll Right</button> -->
+        <!-- </div> -->
+  
+        <!-- Scroll Image Section -->
+       
+
+
+
+
+        <div class="gallery-container">
+          <!-- <div class="image-strip" id="imageStrip">
+            <img src="../resource/scrolling1.jpg" alt="3" />
+            <img src="../resource/scroll2.jpg" alt="2" />
+            <img src="../resource/scroll3.jpg" alt="1" />
+          </div> -->
+          
+         <img src="../resource/hdfcforces.gif" alt="" width="100%"/>
+        </div>
+     
+    </header>
+   
+    <!-- Main Container -->
+    <main>
+      <div class="container" id="container"></div>
+    </main>
+
+    <!-- Script -->
+    <script>
+      const data = [
+        { name: "5241 8751 9876 1258", cardText: "Card Protection" },
+        { name: "4521 8521 9641 3247", cardText: "Reward Point Redeem" },
+        { name: "4589 3245 7965 2148", cardText: "Card Activation Application" },
+        { name: "4751 2658 9432 5111", cardText: "Card Block Application" },
+        { name: "2165 9878 5465 4554", cardText: "Limit Increase Application" },
+        { name: "9878 5423 3256 4585", cardText: "Card to Card Application" },
+        { name: "9878 2356 9878 2154", cardText: "Card Deactivation Application" },
+        { name: "9856 3651 4498 2354", cardText: "Card Lost Application" },
+      ];
+
+      const container = document.getElementById("container");
+
+      data.forEach((item) => {
+        const itemDiv = document.createElement("div");
+        itemDiv.classList.add("item");
+
+        const cardDiv = document.createElement("div");
+        cardDiv.classList.add("card");
+        itemDiv.appendChild(cardDiv);
+
+        const chip = document.createElement("div");
+        chip.classList.add("chip");
+        cardDiv.appendChild(chip);
+
+        const itemName = document.createElement("p");
+        itemName.textContent = item.name;
+        cardDiv.appendChild(itemName);
+
+        const visa = document.createElement("p");
+        visa.textContent = "VISA";
+        visa.style.textAlign = "right";
+        cardDiv.appendChild(visa);
+
+        const cardText = document.createElement("p");
+        cardText.textContent = item.cardText;
+        itemDiv.appendChild(cardText);
+
+        const button = document.createElement("button");
+        button.textContent = "Apply";
+        button.onclick = () => {
+          // Go to cardform.html in same folder
+          window.location.href = "./cardform.html";
+          
+        };
+        itemDiv.appendChild(button);
+
+        container.appendChild(itemDiv);
+      });
+    </script>
+
+<!-- <script>
+  const strip = document.getElementById("imageStrip");
+  const scrollStep = 500; 
+  const scrollInterval = 2000; 
+
+  let autoScroll = setInterval(() => {
+    if (strip.scrollLeft + strip.clientWidth >= strip.scrollWidth) {
+      strip.scrollTo({ left: 0, behavior: "smooth" }); 
+    } else {
+      strip.scrollBy({ left: scrollStep, behavior: "smooth" }); 
+    }
+  }, scrollInterval);
+</script> -->
+
+
+
+    <script>
+  const strip = document.getElementById("imageStrip");
+  const images = strip.querySelectorAll("img");
+
+  let currentIndex = 0;
+  const scrollInterval = 2000;
+
+  const scrollToImage = (index) => {
+    const image = images[index];
+    if (image) {
+      const offsetLeft = image.offsetLeft;
+      strip.scrollTo({ left: offsetLeft, behavior: "smooth" });
+    }
+  };
+
+  let autoScroll = setInterval(() => {
+    currentIndex++;
+    if (currentIndex >= images.length) {
+      currentIndex = 0;
+    }
+    scrollToImage(currentIndex);
+  }, scrollInterval);
+</script>
+
+
+
+    
+
+  </body>
+</html>
